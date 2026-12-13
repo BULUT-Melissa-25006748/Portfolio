@@ -126,8 +126,8 @@ header ul a:hover { color: var(--bone); }
 .tarot p { margin: 0; text-align: center; font-size: .86rem; line-height: 1.55; color: var(--muted); }
 .tarot .num { font: 500 .85rem var(--display); letter-spacing: .2em; color: var(--rose); }
 .tarot .when { margin: -.2rem 0 .5rem; font: italic 500 1.02rem var(--serif); color: var(--rose); }
-.tarot h3 { display: flex; align-items: center; gap: .7rem; margin: 1rem 0 .5rem; font: 600 1.1rem/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; }
-.tarot h3::before, .tarot h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--rose)); }
+.tarot h3 { display: flex; align-items: center; gap: .7rem; margin: 1rem 0 .5rem; text-align: center; font: 600 1.1rem/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; }
+.tarot h3::before, .tarot h3::after { content: ""; flex: 1; min-width: 1.2rem; height: 1px; background: linear-gradient(90deg, transparent, var(--rose)); }
 .tarot h3::after { transform: scaleX(-1); }
 
 /* Fenêtre en arche : capture d’écran */
