@@ -21,6 +21,8 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="m-cres" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/></symbol>
+    <symbol id="m-bat" viewBox="-4 -2 72 48"><path d="M29 11L27 3 32 9 37 3 35 11C46 8 56 8 62 14Q59 19 58 26Q53 20 49 27Q45 22 41 29Q37 30 36 36L32 40 28 36Q27 30 23 29Q19 22 15 27Q11 20 6 26Q5 19 2 14C8 8 18 8 29 11Z" fill="currentColor"/></symbol>
+    <symbol id="m-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.3M12 19.2v2.3M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="corner" viewBox="0 0 16 16"><path d="M1 15V6a5 5 0 0 1 5-5h9" fill="none" stroke="currentColor"/><path d="M5 5l2 2-2 2-2-2z" fill="currentColor"/></symbol>
     <symbol id="divider" viewBox="0 0 600 36">
       <g id="half" fill="none" stroke="currentColor" stroke-linecap="round">
@@ -35,13 +37,14 @@
 
 <header>
   <nav aria-label="Navigation principale">
-    <a class="logo" href="#accueil"><svg class="icon" aria-hidden="true"><use href="#m-cres"/></svg>Mélissa Bulut</a>
+    <a class="logo" href="#accueil"><svg class="icon" aria-hidden="true"><use href="#m-bat"/></svg>Mélissa Bulut</a>
     <ul>
       <li><a href="#projets">Projets</a></li>
       <li><a href="#competences">Compétences</a></li>
       <li><a href="#github">GitHub</a></li>
       <li><a href="CV_BULUT_Melissa_Portfolio.pdf" target="_blank" rel="noopener">CV</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><button id="themeToggle" class="theme-btn" type="button" aria-label="Passer en mode clair" title="Changer de thème"><svg class="icon" aria-hidden="true"><use href="#m-sun"/></svg></button></li>
     </ul>
   </nav>
 </header>

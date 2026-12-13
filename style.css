@@ -72,9 +72,17 @@ header {
 }
 header::after { top: 100%; }
 header nav { display: flex; justify-content: space-between; align-items: center; height: 60px; padding-inline: var(--gutter); }
-header ul { display: flex; gap: 1.6rem; margin: 0; padding: 0; list-style: none; font-size: .92rem; }
+header ul { display: flex; align-items: center; gap: 1.6rem; margin: 0; padding: 0; list-style: none; font-size: .92rem; }
 header ul a { color: var(--muted); text-decoration: none; transition: color .2s; }
 header ul a:hover { color: var(--bone); }
+.theme-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; padding: 0;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 50%;
+  color: var(--rose); cursor: pointer;
+  transition: border-color .2s, transform .2s, background .2s, color .2s;
+}
+.theme-btn:hover { border-color: var(--rose); color: var(--bone); transform: scale(1.06); }
 .logo { display: inline-flex; align-items: center; gap: .5rem; font: 600 1.7rem var(--serif); text-decoration: none; }
 .logo .icon { color: var(--rose); }
 
@@ -271,3 +279,51 @@ body > footer small { color: var(--muted); }
 }
 /* Règle d'accessibilité */
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Animation circulaire lors du changement de thème */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* MODE CLAIR (Parchemin & Rose victorien) */
+html[data-theme="light"] {
+  --void: #fbf6f4; --anthracite: #f4ebe8; --panel: #ffffff; --line: #dfc8ce;
+  --wine: #7b2242; --plum: #f0dde3; --rose: #a83c5e; --bone: #23141c; --muted: #6c4f5c;
+}
+html[data-theme="light"] body {
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(194, 90, 122, .18), transparent 60%) fixed,
+    radial-gradient(40rem 30rem at -10% 40%, rgba(168, 60, 94, .12), transparent 60%) fixed,
+    var(--void);
+}
+html[data-theme="light"] body::before,
+html[data-theme="light"] header { background: rgba(251, 246, 244, .88); }
+html[data-theme="light"] .btn.main,
+html[data-theme="light"] .lnk.main,
+html[data-theme="light"] .chip[aria-pressed="true"] { color: #ffffff; }
+html[data-theme="light"] .btn.main:hover,
+html[data-theme="light"] .lnk.main:hover { background: #611833; }
+html[data-theme="light"] .tarot {
+  background: linear-gradient(180deg, #ffffff, #f6ece9);
+  box-shadow: 0 8px 24px rgba(90, 20, 40, .08);
+}
+html[data-theme="light"] .tarot:not(.empty):hover { box-shadow: 0 16px 38px rgba(90, 20, 40, .18); }
+html[data-theme="light"] .tarot::before { border-color: rgba(168, 60, 94, .22); }
+html[data-theme="light"] .lnk { background: rgba(168, 60, 94, .08); }
+html[data-theme="light"] .lnk.main { background: var(--wine); }
+html[data-theme="light"] .calendar rect[data-level="0"],
+html[data-theme="light"] .calendar .ContributionCalendar-day[data-level="0"] { fill: #eadde1 !important; background-color: #eadde1 !important; }
+html[data-theme="light"] .calendar rect[data-level="1"],
+html[data-theme="light"] .calendar .ContributionCalendar-day[data-level="1"] { fill: #dcaab9 !important; background-color: #dcaab9 !important; opacity: 1; }
+html[data-theme="light"] .calendar rect[data-level="2"],
+html[data-theme="light"] .calendar .ContributionCalendar-day[data-level="2"] { fill: #c25a7a !important; background-color: #c25a7a !important; }
+html[data-theme="light"] .calendar rect[data-level="3"],
+html[data-theme="light"] .calendar .ContributionCalendar-day[data-level="3"] { fill: #8e2a4a !important; background-color: #8e2a4a !important; }
+html[data-theme="light"] .calendar rect[data-level="4"],
+html[data-theme="light"] .calendar .ContributionCalendar-day[data-level="4"] { fill: #5a1428 !important; background-color: #5a1428 !important; }
+html[data-theme="light"] body > footer { background: linear-gradient(transparent, rgba(223, 200, 206, .45)); }

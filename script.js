@@ -31,3 +31,60 @@ GitHubCalendar(".calendar", "BULUT-Melissa-25006748", {
   responsive: true, 
   global_stats: false 
 });
+
+// Bascule mode clair / mode sombre
+const themeToggle = document.getElementById('themeToggle');
+const applyTheme = (theme) => {
+  const isLight = theme === 'light';
+  document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+  if (themeToggle) {
+    const useEl = themeToggle.querySelector('use');
+    if (useEl) useEl.setAttribute('href', isLight ? '#m-cres' : '#m-sun');
+    themeToggle.setAttribute('aria-label', isLight ? 'Passer en mode sombre' : 'Passer en mode clair');
+  }
+};
+
+applyTheme(localStorage.getItem('theme') || 'dark');
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    const update = () => {
+      localStorage.setItem('theme', next);
+      applyTheme(next);
+    };
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reduceMotion) {
+      update();
+      return;
+    }
+
+    // Animation circulaire via View Transitions API
+    // Source : https://developer.mozilla.org/fr/docs/Web/API/Document/startViewTransition
+    const rect = themeToggle.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(update);
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`
+          ]
+        },
+        {
+          duration: 550,
+          easing: 'cubic-bezier(.4, 0, .2, 1)',
+          pseudoElement: '::view-transition-new(root)'
+        }
+      );
+    });
+  });
+}
