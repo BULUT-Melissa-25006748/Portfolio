@@ -27,10 +27,16 @@ chips.forEach(chip => chip.addEventListener('click', () => {
 }));
 
 // Initialisation du calendrier GitHub (sans les streaks)
-GitHubCalendar(".calendar", "BULUT-Melissa-25006748", { 
-  responsive: true, 
-  global_stats: false 
-});
+if (typeof GitHubCalendar === 'function') {
+  try {
+    GitHubCalendar(".calendar", "BULUT-Melissa-25006748", { 
+      responsive: true, 
+      global_stats: false 
+    });
+  } catch (err) {
+    console.error('Erreur GitHubCalendar :', err);
+  }
+}
 
 // Bascule mode clair / mode sombre
 const themeToggle = document.getElementById('themeToggle');
@@ -85,6 +91,6 @@ if (themeToggle) {
           pseudoElement: '::view-transition-new(root)'
         }
       );
-    });
+    }).catch(() => {});
   });
 }
